@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>KOS vs KPR!</title>
+    <style>
+      :root{
+        --paper:#faf7f0;
+        --paper-2:#fffdf7;
+        --ink:#161513;
+        --ink-soft:#4a463f;
+        --hair:#c9c2b2;
+        --hair-strong:#161513;
+        --blue:#1d4ed8;
+        --red:#b91c1c;
+        --warn-bg:#fdf3e3;
+        --warn-line:#8a6d1a;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        background:var(--paper);
+        color:var(--ink);
+        font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        font-size:16px;
+        line-height:1.5;
+      }
+      .serif{ font-family:Georgia,"Times New Roman",Times,serif; }
+      .num{ font-variant-numeric:tabular-nums; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 16px 48px; }
+      :focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
+      button{ font:inherit; cursor:pointer; }
+
+      /* ---------- Masthead ---------- */
+      .masthead{ border-top:6px solid var(--ink); border-bottom:1px solid var(--ink); margin-top:14px; padding:14px 0 12px; text-align:center; position:relative; }
+      .masthead::after{ content:""; display:block; border-bottom:3px solid var(--ink); margin-top:12px; }
+      .mast-top{ display:flex; justify-content:space-between; gap:12px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--hair); padding-bottom:8px; margin-bottom:10px; text-align:left; }
+      .mast-top span{ white-space:nowrap; }
+      .mast-top .mid{ text-align:center; white-space:normal; }
+      h1.brand{ font-family:Georgia,"Times New Roman",Times,serif; font-weight:900; font-size:clamp(44px,11vw,84px); line-height:.95; letter-spacing:-.02em; margin:2px 0 6px; }
+      h1.brand .vs{ font-style:italic; font-weight:400; font-size:max(.55em, 20px); vertical-align:.18em; }
+      .tagline{ font-family:Georgia,"Times New Roman",Times,serif; font-style:italic; font-size:clamp(15px,3.4vw,19px); color:var(--ink-soft); margin:0; }
+
+      /* ---------- Verdict ---------- */
+      .verdict{ text-align:center; padding:26px 0 8px; position:relative; }
+      .kicker{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 8px; }
+      #verdictTitle{ font-family:Georgia,"Times New Roman",Times,serif; font-weight:900; letter-spacing:-.015em; line-height:1.02; font-size:clamp(38px,9.5vw,68px); margin:0 0 10px; }
+      #verdictTitle.win-kpr{ color:var(--red); }
+      #verdictTitle.win-kos{ color:var(--blue); }
+      .verdict-diff{ font-size:clamp(17px,4.4vw,22px); margin:0 0 4px; }
+      .verdict-diff b{ font-variant-numeric:tabular-nums; }
+      .breakeven{ font-family:Georgia,"Times New Roman",Times,serif; font-style:italic; color:var(--ink-soft); font-size:16px; margin:6px 0 0; }
+      .scoreboard{ display:grid; grid-template-columns:1fr; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); margin-top:22px; text-align:left; }
+      @media (min-width:640px){ .scoreboard{ grid-template-columns:1fr 1fr; } }
+      .team{ padding:16px 18px 18px; }
+      .team + .team{ border-top:1px solid var(--hair); }
+      @media (min-width:640px){ .team + .team{ border-top:none; border-left:1px solid var(--hair); } }
+      .team h3{ margin:0 0 2px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
+      .team.kpr h3{ color:var(--red); }
+      .team.kos h3{ color:var(--blue); }
+      .team .nw{ font-family:Georgia,"Times New Roman",Times,serif; font-weight:700; font-size:clamp(26px,6.4vw,36px); letter-spacing:-.01em; margin:2px 0 8px; font-variant-numeric:tabular-nums; }
+      .team dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:2px 14px; font-size:14px; }
+      .team dt{ color:var(--ink-soft); }
+      .team dd{ margin:0; text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+      .quote{ font-family:Georgia,"Times New Roman",Times,serif; font-style:italic; font-size:15px; margin:12px 0 0; padding-top:10px; border-top:1px dotted var(--hair); color:var(--ink); }
+      .quote::before{ content:"“"; }
+      .quote::after{ content:"”"; }
+
+      .notice{ border:1.5px solid var(--warn-line); background:var(--warn-bg); padding:12px 14px; margin-top:16px; font-size:14.5px; text-align:left; }
+      .notice b{ letter-spacing:.02em; }
+      .notice[hidden]{ display:none; }
+
+      /* ---------- Sections ---------- */
+      section{ margin-top:34px; }
+      .sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:6px; margin-bottom:14px; }
+      .sec-head h2{ font-family:Georgia,"Times New Roman",Times,serif; font-size:clamp(21px,5.4vw,27px); font-weight:900; letter-spacing:-.01em; margin:0; }
+      .sec-head .note{ font-size:12.5px; color:var(--ink-soft); text-align:right; }
+
+      /* ---------- Chart ---------- */
+      .chart-box{ position:relative; border:1px solid var(--hair); background:var(--paper-2); padding:10px 6px 4px; }
+      .chart-box svg{ display:block; width:100%; height:auto; }
+      .legend{ display:flex; gap:22px; flex-wrap:wrap; font-size:13.5px; margin:10px 2px 2px; }
+      .legend .sw{ display:inline-block; width:22px; height:4px; vertical-align:middle; margin-right:7px; }
+      .sw.kpr{ background:var(--red); } .sw.kos{ background:var(--blue); }
+      #chartTip{ position:absolute; pointer-events:none; background:var(--ink); color:var(--paper); font-size:12.5px; line-height:1.45; padding:7px 10px; min-width:150px; opacity:0; transition:opacity .12s; z-index:3; font-variant-numeric:tabular-nums; }
+      #chartTip.on{ opacity:1; }
+      #chartTip .tk{ color:#f0a3a3; } #chartTip .tn{ color:#a9c2f5; }
+      .axis-label{ font-size:11px; fill:var(--ink-soft); font-family:system-ui,sans-serif; }
+
+      /* ---------- Presets ---------- */
+      .preset-strip{ display:flex; flex-wrap:wrap; gap:8px; }
+      .preset{ background:var(--paper-2); border:1.5px solid var(--ink); color:var(--ink); padding:9px 14px; min-height:44px; text-align:left; line-height:1.3; }
+      .preset b{ font-family:Georgia,"Times New Roman",Times,serif; font-size:16px; display:block; }
+      .preset span{ font-size:12px; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+      .preset:active{ background:var(--ink); color:var(--paper); }
+      .preset:active span{ color:var(--hair); }
+
+      /* ---------- Inputs ---------- */
+      .desk{ display:grid; grid-template-columns:1fr; gap:22px; }
+      @media (min-width:760px){ .desk{ grid-template-columns:1fr 1fr; } }
+      fieldset{ border:1.5px solid var(--ink); margin:0; padding:16px 16px 8px; background:var(--paper-2); }
+      legend{ font-family:Georgia,"Times New Roman",Times,serif; font-weight:900; font-size:19px; padding:0 8px; }
+      legend .dot-kpr{ color:var(--red); } legend .dot-kos{ color:var(--blue); }
+      .field{ margin-bottom:13px; }
+      .field label{ display:block; font-size:13px; font-weight:600; letter-spacing:.02em; margin-bottom:4px; }
+      .field .hint{ font-weight:400; color:var(--ink-soft); font-size:12px; }
+      .field input{ width:100%; min-height:44px; padding:9px 11px; font:inherit; font-variant-numeric:tabular-nums; color:var(--ink); background:var(--paper); border:1px solid var(--ink-soft); border-radius:0; }
+      .field input:focus{ border-color:var(--ink); outline:3px solid var(--blue); outline-offset:1px; }
+      .cta-row{ margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+      .btn{ min-height:48px; padding:11px 22px; border:1.5px solid var(--ink); background:var(--paper-2); color:var(--ink); font-weight:700; font-size:15px; }
+      .btn.primary{ background:var(--ink); color:var(--paper); font-size:17px; padding:12px 30px; }
+      .btn.primary:active{ background:#000; }
+      .btn.small{ min-height:44px; padding:8px 14px; font-size:14px; }
+      .btn[disabled]{ opacity:.45; cursor:not-allowed; }
+
+      /* ---------- What-if ---------- */
+      .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+      .chip{ min-height:44px; padding:9px 16px; border:1.5px solid var(--ink); background:var(--paper); color:var(--ink); font-weight:600; font-size:14.5px; }
+      .chip.applied{ background:var(--ink); color:var(--paper); }
+
+      /* ---------- Table ---------- */
+      .table-toggle{ width:100%; display:flex; justify-content:space-between; align-items:center; background:none; border:none; border-bottom:2px solid var(--ink); padding:0 0 6px; font-family:Georgia,"Times New Roman",Times,serif; font-size:clamp(21px,5.4vw,27px); font-weight:900; color:var(--ink); min-height:44px; text-align:left; }
+      .table-toggle .arr{ font-size:18px; }
+      .tbl-wrap{ overflow-x:auto; }
+      table{ border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+      th,td{ padding:8px 8px; border-bottom:1px solid var(--hair); text-align:right; white-space:nowrap; }
+      @media (max-width:560px){ th,td{ padding:7px 5px; font-size:12.5px; } }
+      th:first-child,td:first-child{ text-align:left; }
+      thead th{ border-bottom:2px solid var(--ink); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+      td.lead-kpr{ color:var(--red); font-weight:700; }
+      td.lead-kos{ color:var(--blue); font-weight:700; }
+
+      /* ---------- Scenarios ---------- */
+      .save-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+      .save-row input{ flex:1 1 200px; min-height:48px; padding:9px 11px; font:inherit; color:var(--ink); background:var(--paper-2); border:1px solid var(--ink-soft); border-radius:0; }
+      .save-row input:focus{ border-color:var(--ink); outline:3px solid var(--blue); outline-offset:1px; }
+      .scen-list{ list-style:none; margin:0; padding:0; }
+      .scen-list li{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--hair); }
+      .scen-list .nm{ font-family:Georgia,"Times New Roman",Times,serif; font-weight:700; font-size:16px; flex:1 1 auto; }
+      .scen-list .meta{ font-size:12.5px; color:var(--ink-soft); width:100%; font-variant-numeric:tabular-nums; }
+      .empty-note{ color:var(--ink-soft); font-size:14.5px; font-style:italic; font-family:Georgia,"Times New Roman",Times,serif; }
+      .save-msg{ font-size:13.5px; color:var(--red); min-height:20px; margin:0 0 6px; font-weight:600; }
+
+      /* ---------- Footer ---------- */
+      footer{ margin-top:44px; border-top:3px solid var(--ink); padding-top:14px; font-size:13px; color:var(--ink-soft); }
+      footer h2{ font-family:Georgia,"Times New Roman",Times,serif; color:var(--ink); font-size:16px; margin:0 0 6px; }
+      footer p{ margin:0 0 8px; max-width:70ch; }
+      footer .disclaimer{ color:var(--ink); font-weight:700; }
+
+      /* ---------- Confetti ---------- */
+      #confetti{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50; }
+      .confetti-piece{ position:absolute; top:-14px; width:9px; height:14px; opacity:0; animation:cfall linear forwards; }
+      @keyframes cfall{
+        0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+        85%{ opacity:1; }
+        100%{ transform:translateY(105vh) rotate(660deg); opacity:0; }
+      }
+      .chart-line{ transition:none; }
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{ animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important; }
+        .confetti-piece{ display:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="masthead">
+        <div class="mast-top">
+          <span>Edisi Digital</span>
+          <span class="mid">Harian Ekonomi Keluarga</span>
+          <span id="editionDate">—</span>
+        </div>
+        <h1 class="brand">KOS <span class="vs">vs</span> KPR!</h1>
+        <p class="tagline">Debat klasik “mending ngekos apa ambil KPR”: dijawab pakai angkamu sendiri, bukan opini.</p>
+      </header>
+
+      <!-- ============ VONIS ============ -->
+      <section class="verdict" aria-live="polite" style="margin-top:0">
+        <p class="kicker">Vonis Akhir Simulasi</p>
+        <h2 id="verdictTitle">—</h2>
+        <p class="verdict-diff" id="verdictDiff"></p>
+        <p class="breakeven" id="breakevenLine"></p>
+
+        <div class="scoreboard">
+          <div class="team kpr">
+            <h3>Tim KPR: Beli Rumah</h3>
+            <p class="nw num" id="nwKpr">Rp 0</p>
+            <dl>
+              <dt>Kekayaan bersih akhir</dt><dd class="num" id="nwKpr2">Rp 0</dd>
+              <dt>Total uang keluar</dt><dd class="num" id="outKpr">Rp 0</dd>
+              <dt>Rincian keluar</dt><dd class="num" id="outKprDetail" style="font-weight:400;font-size:12.5px">—</dd>
+            </dl>
+            <p class="quote" id="quoteKpr"></p>
+          </div>
+          <div class="team kos">
+            <h3>Tim Ngekos: Sewa &amp; Investasi</h3>
+            <p class="nw num" id="nwKos">Rp 0</p>
+            <dl>
+              <dt>Kekayaan bersih akhir</dt><dd class="num" id="nwKos2">Rp 0</dd>
+              <dt>Total uang keluar (sewa)</dt><dd class="num" id="outKos">Rp 0</dd>
+              <dt>Rincian keluar</dt><dd class="num" style="font-weight:400;font-size:12.5px">Seluruhnya sewa kos/kontrakan</dd>
+            </dl>
+            <p class="quote" id="quoteKos"></p>
+          </div>
+        </div>
+
+        <div class="notice" id="warnDp" hidden><b>PERINGATAN:</b> <span id="warnDpText"></span></div>
+        <div class="notice" id="warnAff" hidden><b>PERINGATAN KETERJANGKAUAN:</b> <span id="warnAffText"></span></div>
+      </section>
+
+      <!-- ============ GRAFIK ============ -->
+      <section aria-labelledby="hChart">
+        <div class="sec-head">
+          <h2 id="hChart">Grafik Kekayaan Bersih</h2>
+          <span class="note">Ketuk / arahkan kursor ke garis untuk angka per tahun</span>
+        </div>
+        <div class="chart-box" id="chartBox">
+          <div id="chartTip" role="status"></div>
+          <svg id="chart" viewBox="0 0 720 360" role="img" aria-label="Grafik garis kekayaan bersih tahunan Tim KPR dan Tim Ngekos"></svg>
+          <div class="legend">
+            <span><span class="sw kpr"></span>Tim KPR</span>
+            <span><span class="sw kos"></span>Tim Ngekos</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRESET KOTA ============ -->
+      <section aria-labelledby="hCity">
+        <div class="sec-head">
+          <h2 id="hCity">Harga Patokan per Kota</h2>
+          <span class="note">Estimasi pasar 2026, bisa diubah</span>
+        </div>
+        <div class="preset-strip" id="presetStrip"></div>
+      </section>
+
+      <!-- ============ INPUT ============ -->
+      <section aria-labelledby="hInput">
+        <div class="sec-head">
+          <h2 id="hInput">Meja Redaksi Angka</h2>
+          <span class="note">Hasil terhitung ulang otomatis setiap angka berubah</span>
+        </div>
+        <form id="deskForm" novalidate>
+          <div class="desk">
+            <fieldset>
+              <legend><span class="dot-kpr">■</span> Rumah &amp; KPR</legend>
+              <div class="field"><label for="inHarga">Harga rumah (Rp)</label><input id="inHarga" data-key="harga" data-type="money" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="field"><label for="inNaikRumah">Kenaikan harga rumah <span class="hint">(% per tahun)</span></label><input id="inNaikRumah" data-key="naikRumah" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inDp">Uang muka / DP <span class="hint">(%, 0–100)</span></label><input id="inDp" data-key="dp" data-type="pct" type="number" step="1" min="0" max="100"></div>
+              <div class="field"><label for="inTenor">Tenor KPR <span class="hint">(tahun, 1–30)</span></label><input id="inTenor" data-key="tenor" data-type="int" type="number" step="1" min="1" max="30"></div>
+              <div class="field"><label for="inBungaFix">Bunga fixed tahun 1–3 <span class="hint">(% per tahun)</span></label><input id="inBungaFix" data-key="bungaFix" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inBungaFloat">Bunga floating setelah tahun ke-3 <span class="hint">(% per tahun)</span></label><input id="inBungaFloat" data-key="bungaFloat" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inPerawatan">Biaya perawatan rumah <span class="hint">(% dari nilai rumah per tahun)</span></label><input id="inPerawatan" data-key="perawatan" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inPbb">PBB + asuransi <span class="hint">(% dari nilai rumah per tahun)</span></label><input id="inPbb" data-key="pbb" data-type="pct" type="number" step="0.1" min="0"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span class="dot-kos">■</span> Kos, Gaji &amp; Investasi</legend>
+              <div class="field"><label for="inGaji">Gaji bulanan (Rp)</label><input id="inGaji" data-key="gaji" data-type="money" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="field"><label for="inNaikGaji">Kenaikan gaji <span class="hint">(% per tahun)</span></label><input id="inNaikGaji" data-key="naikGaji" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inTabungan">Tabungan awal (Rp) <span class="hint">· modal kedua tim sama</span></label><input id="inTabungan" data-key="tabungan" data-type="money" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="field"><label for="inSewa">Sewa kos per bulan (Rp)</label><input id="inSewa" data-key="sewa" data-type="money" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="field"><label for="inNaikSewa">Kenaikan sewa <span class="hint">(% per tahun)</span></label><input id="inNaikSewa" data-key="naikSewa" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inReturn">Return investasi <span class="hint">(% per tahun, untuk sisa uang kedua tim)</span></label><input id="inReturn" data-key="returnInv" data-type="pct" type="number" step="0.1" min="0"></div>
+              <div class="field"><label for="inHorizon">Lama simulasi <span class="hint">(tahun, 5–30)</span></label><input id="inHorizon" data-key="horizon" data-type="int" type="number" step="1" min="5" max="30"></div>
+            </fieldset>
+          </div>
+
+          <div class="cta-row">
+            <button type="submit" class="btn primary" id="btnAdu">Adu Sekarang</button>
+            <button type="button" class="btn" id="btnCopy">Salin Kode Skenario</button>
+            <span id="copyMsg" style="font-size:13.5px;font-weight:600" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ WHAT-IF ============ -->
+      <section aria-labelledby="hWhatif">
+        <div class="sec-head">
+          <h2 id="hWhatif">Skenario “Apa Jadinya Jika…”</h2>
+          <span class="note">Sekali ketuk langsung diterapkan</span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" id="chipBunga">Bunga naik</button>
+          <button type="button" class="chip" id="chipRumah">Rumah naik 6%/thn</button>
+          <button type="button" class="chip" id="chipSewa">Sewa naik 8%/thn</button>
+          <button type="button" class="chip" id="chipInv">Investasi 12%/thn</button>
+          <button type="button" class="chip" id="btnReset">Reset ke default</button>
+        </div>
+      </section>
+
+      <!-- ============ TABEL ============ -->
+      <section aria-labelledby="btnTable">
+        <button type="button" class="table-toggle" id="btnTable" aria-expanded="false" aria-controls="tableWrap">
+          <span>Tabel Tahunan</span><span class="arr" id="tableArr">+</span>
+        </button>
+        <div class="tbl-wrap" id="tableWrap" hidden>
+          <table>
+            <thead>
+              <tr><th scope="col">Tahun</th><th scope="col">Tim KPR</th><th scope="col">Tim Ngekos</th><th scope="col">Selisih</th><th scope="col">Unggul</th></tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <p style="font-size:12.5px;color:var(--ink-soft);margin:8px 0 0">Angka diringkas agar muat di layar kecil (jt = juta, M = miliar). Angka penuh tahun terakhir ada di kartu vonis di atas.</p>
+        </div>
+      </section>
+
+      <!-- ============ SKENARIO TERSIMPAN ============ -->
+      <section aria-labelledby="hScen">
+        <div class="sec-head">
+          <h2 id="hScen">Skenario Tersimpan</h2>
+          <span class="note">Maksimal 10, tersimpan di perangkat ini</span>
+        </div>
+        <div class="save-row">
+          <input id="scenName" type="text" maxlength="40" placeholder="Nama skenario, mis. Gaji 12 jt di Bandung" aria-label="Nama skenario">
+          <button type="button" class="btn" id="btnSave">Simpan Skenario</button>
+        </div>
+        <p class="save-msg" id="saveMsg" role="status"></p>
+        <ul class="scen-list" id="scenList"></ul>
+        <p class="empty-note" id="scenEmpty">Belum ada skenario tersimpan. Atur angka, beri nama, lalu simpan untuk dibandingkan kapan pun.</p>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer>
+        <h2>Sumber &amp; Batasan Model</h2>
+        <p>Patokan harga mengacu kisaran rumah tipe 36 dari Bank Mega Syariah (Januari 2026) dan Survei Harga Properti Residensial Bank Indonesia (SHPR) Q3 2026; rata-rata bunga KPR menurut survei Bank Indonesia sebesar 7,44% pada Q2 2026. Preset kota adalah estimasi pasar 2026 dan seluruh angka dapat diubah sesuai kondisi nyata di lapangan.</p>
+        <p>Batasan model: bunga dimodelkan dua tingkat (fixed tahun 1–3, lalu floating tetap), bukan jadwal promo tiap bank yang berubah-ubah. Pajak dan biaya akad seperti BPHTB, notaris, provisi, dan appraisal tidak dimodelkan. Sisa penghasilan kedua tim dianggap selalu diinvestasikan penuh pada return yang sama; biaya hidup lain di luar sewa/angsuran tidak dihitung karena sama untuk kedua tim.</p>
+        <p class="disclaimer">Bukan nasihat keuangan: ini simulasi edukasi. Cek angka riil ke bank sebelum akad.</p>
+      </footer>
+    </div>
+
+    <div id="confetti" aria-hidden="true"></div>
+
+    <script>
+    (function(){
+      "use strict";
+      var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var DEFAULTS = {
+        gaji: 8000000, naikGaji: 5, tabungan: 120000000,
+        harga: 600000000, naikRumah: 3, dp: 20, tenor: 20,
+        bungaFix: 4, bungaFloat: 10,
+        sewa: 1500000, naikSewa: 5, returnInv: 8,
+        perawatan: 1, pbb: 0.3, horizon: 20
+      };
+      var CITIES = [
+        { nama:"Jakarta",    harga:700000000, sewa:2000000 },
+        { nama:"Bandung",    harga:450000000, sewa:1200000 },
+        { nama:"Surabaya",   harga:500000000, sewa:1200000 },
+        { nama:"Yogyakarta", harga:300000000, sewa:800000 },
+        { nama:"Batam",      harga:400000000, sewa:1000000 },
+        { nama:"Medan",      harga:450000000, sewa:1000000 }
+      ];
+      var QUOTES_KOS = [
+        "Rumah itu liabilitas, bukan aset!",
+        "Sewa itu membayar kebebasan — pindah kapan pun tanpa drama jual rumah.",
+        "Uang DP lebih baik berputar di investasi sejak hari pertama.",
+        "Tidak ada biaya perawatan, tidak ada PBB, tidak ada atap bocor tengah malam.",
+        "Fleksibilitas hari ini adalah kekayaan esok hari.",
+        "Yang penting saldo portofolio, bukan sertifikat di lemari."
+      ];
+      var QUOTES_KPR = [
+        "Sewa itu uang hangus; angsuran itu menabung paksa.",
+        "Setiap cicilan menambah ekuitas, bukan menguap begitu saja.",
+        "Harga rumah naik terus — menunggu hanya membuat pintu makin jauh.",
+        "Rumah sendiri itu ketenangan yang tidak bisa disewa.",
+        "Angsuran ada ujungnya; sewa tidak pernah selesai.",
+        "Dua puluh tahun lagi, yang satu pegang aset, yang satu pegang kuitansi."
+      ];
+
+      /* ---------- formatting ---------- */
+      function fmtRp(n){
+        var neg = n < 0; n = Math.round(Math.abs(n));
+        var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return (neg ? "−Rp " : "Rp ") + s;
+      }
+      function fmtShort(n){
+        var neg = n < 0, a = Math.abs(n);
+        var v;
+        if (a >= 1e9) v = (a/1e9).toFixed(2).replace(".", ",").replace(/,?0+$/, "") + " M";
+        else if (a >= 1e6) v = (a/1e6).toFixed(1).replace(".", ",").replace(/,0$/, "") + " jt";
+        else if (a >= 1e3) v = Math.round(a/1e3) + " rb";
+        else v = String(Math.round(a));
+        return (neg ? "−" : "") + v;
+      }
+      function fmtShortRp(n){ return (n < 0 ? "−Rp " : "Rp ") + fmtShort(Math.abs(n)); }
+      function parseMoney(str){ var d = String(str).replace(/[^\d]/g, ""); return d === "" ? 0 : parseInt(d, 10); }
+      function formatMoneyInput(el){
+        var raw = el.value, digitsBefore = 0, pos = el.selectionStart || 0;
+        for (var i = 0; i < pos && i < raw.length; i++) if (/\d/.test(raw[i])) digitsBefore++;
+        var v = parseMoney(raw);
+        el.value = v === 0 && raw.replace(/[^\d]/g,"") === "" ? "" : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        // restore caret after same digit count
+        var count = 0, newPos = el.value.length;
+        for (var j = 0; j < el.value.length; j++){ if (/\d/.test(el.value[j])) count++; if (count >= digitsBefore){ newPos = j + 1; break; } }
+        try { el.setSelectionRange(newPos, newPos); } catch(e){}
+      }
+
+      /* ---------- inputs ---------- */
+      var inputs = {};
+      document.querySelectorAll("#deskForm input[data-key]").forEach(function(el){ inputs[el.dataset.key] = el; });
+
+      function clampInputs(inp){
+        var o = {}, k;
+        for (k in inp) o[k] = inp[k];
+        ["gaji","tabungan","harga","sewa","naikGaji","naikRumah","naikSewa","returnInv","perawatan","pbb","bungaFix","bungaFloat"].forEach(function(key){
+          if (!(o[key] >= 0)) o[key] = 0;
+        });
+        o.dp = Math.min(100, Math.max(0, o.dp || 0));
+        o.tenor = Math.min(30, Math.max(1, Math.round(o.tenor || 1)));
+        o.horizon = Math.min(30, Math.max(5, Math.round(o.horizon || 20)));
+        return o;
+      }
+      function readInputs(){
+        var o = {};
+        for (var k in inputs){
+          var el = inputs[k];
+          o[k] = el.dataset.type === "money" ? parseMoney(el.value) : parseFloat(String(el.value).replace(",", "."));
+          if (isNaN(o[k])) o[k] = 0;
+        }
+        return clampInputs(o);
+      }
+      function writeInputs(o){
+        for (var k in inputs){
+          if (o[k] === undefined) continue;
+          var el = inputs[k];
+          el.value = el.dataset.type === "money"
+            ? String(Math.round(o[k])).replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+            : o[k];
+        }
+      }
+
+      /* ---------- simulation (monthly) ---------- */
+      function pmtOf(balance, annualRate, monthsLeft){
+        if (monthsLeft <= 0 || balance <= 0) return 0;
+        var r = annualRate / 100 / 12;
+        if (r <= 0) return balance / monthsLeft;
+        return balance * r / (1 - Math.pow(1 + r, -monthsLeft));
+      }
+      function simulate(inp){
+        var totalMonths = inp.horizon * 12;
+        var tenorMonths = inp.tenor * 12;
+        var dpAmount = inp.harga * inp.dp / 100;
+        var balance = inp.harga - dpAmount;
+        var dpShort = inp.tabungan < dpAmount;
+        var kprPort = dpShort ? 0 : inp.tabungan - dpAmount;
+        var kosPort = inp.tabungan;
+        var rate = inp.bungaFix;
+        var pmt = pmtOf(balance, rate, tenorMonths);
+        var firstPmt = pmt;
+        var totalOutKpr = dpAmount, totalAngsuran = 0, totalPerawatan = 0, totalPbb = 0, totalSewa = 0;
+        var rInv = inp.returnInv / 100 / 12;
+        var yearly = [{ year: 0, kpr: (inp.harga - balance) + kprPort, kos: kosPort }];
+        for (var m = 0; m < totalMonths; m++){
+          if (m === 36 && balance > 0 && tenorMonths > m){
+            rate = inp.bungaFloat;
+            pmt = pmtOf(balance, rate, tenorMonths - m);
+          }
+          var income = inp.gaji * Math.pow(1 + inp.naikGaji / 100, m / 12);
+          var hv = inp.harga * Math.pow(1 + inp.naikRumah / 100, m / 12);
+          var rent = inp.sewa * Math.pow(1 + inp.naikSewa / 100, m / 12);
+          // Tim KPR
+          var pay = 0;
+          if (balance > 0 && m < tenorMonths){
+            var interest = balance * (rate / 100 / 12);
+            var principal = pmt - interest;
+            if (principal > balance) principal = balance;
+            if (principal < 0) principal = 0;
+            pay = interest + principal;
+            balance -= principal;
+            if (balance < 0.01) balance = 0;
+          }
+          var maint = hv * (inp.perawatan / 100) / 12;
+          var tax = hv * (inp.pbb / 100) / 12;
+          totalAngsuran += pay; totalPerawatan += maint; totalPbb += tax;
+          totalOutKpr += pay + maint + tax;
+          kprPort = kprPort * (1 + rInv) + (income - (pay + maint + tax));
+          // Tim Ngekos
+          totalSewa += rent;
+          kosPort = kosPort * (1 + rInv) + (income - rent);
+          if ((m + 1) % 12 === 0){
+            var yr = (m + 1) / 12;
+            var hvEnd = inp.harga * Math.pow(1 + inp.naikRumah / 100, yr);
+            yearly.push({ year: yr, kpr: (hvEnd - balance) + kprPort, kos: kosPort });
+          }
+        }
+        return {
+          yearly: yearly, dpAmount: dpAmount, dpShort: dpShort, firstPmt: firstPmt,
+          totalOutKpr: totalOutKpr, totalAngsuran: totalAngsuran,
+          totalPerawatan: totalPerawatan, totalPbb: totalPbb, totalSewa: totalSewa
+        };
+      }
+
+      /* ---------- count-up ---------- */
+      var displayed = { kpr: 0, kos: 0, diff: 0 };
+      function countUp(targets){
+        var els = { kpr: document.getElementById("nwKpr"), kos: document.getElementById("nwKos") };
+        if (REDUCED){
+          displayed = { kpr: targets.kpr, kos: targets.kos, diff: targets.diff };
+          els.kpr.textContent = fmtRp(targets.kpr);
+          els.kos.textContent = fmtRp(targets.kos);
+          return;
+        }
+        var start = { kpr: displayed.kpr, kos: displayed.kos }, t0 = performance.now(), dur = 750;
+        function frame(t){
+          var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          var kv = start.kpr + (targets.kpr - start.kpr) * e;
+          var nv = start.kos + (targets.kos - start.kos) * e;
+          els.kpr.textContent = fmtRp(kv);
+          els.kos.textContent = fmtRp(nv);
+          if (p < 1) requestAnimationFrame(frame);
+          else displayed = { kpr: targets.kpr, kos: targets.kos, diff: targets.diff };
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* ---------- confetti ---------- */
+      function confetti(){
+        if (REDUCED) return;
+        var box = document.getElementById("confetti");
+        var colors = ["#1d4ed8", "#b91c1c", "#161513", "#c9a227"];
+        for (var i = 0; i < 42; i++){
+          var d = document.createElement("div");
+          d.className = "confetti-piece";
+          d.style.left = (Math.random() * 100) + "vw";
+          d.style.background = colors[i % colors.length];
+          d.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+          d.style.animationDelay = (Math.random() * 0.45) + "s";
+          d.style.width = (6 + Math.random() * 6) + "px";
+          d.style.height = (9 + Math.random() * 8) + "px";
+          box.appendChild(d);
+        }
+        setTimeout(function(){ box.innerHTML = ""; }, 4200);
+      }
+
+      /* ---------- chart ---------- */
+      var chartData = null;
+      function niceCeil(v){
+        if (v <= 0) return 1;
+        var exp = Math.floor(Math.log10(v)), base = Math.pow(10, exp), f = v / base;
+        var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+        return nf * base;
+      }
+      function drawChart(yearly, animate){
+        chartData = yearly;
+        var svg = document.getElementById("chart");
+        var W = 720, H = 360, L = 78, R = 14, T = 14, B = 34;
+        var iw = W - L - R, ih = H - T - B;
+        var maxY = 0, minY = 0, i, p;
+        for (i = 0; i < yearly.length; i++){ maxY = Math.max(maxY, yearly[i].kpr, yearly[i].kos); minY = Math.min(minY, yearly[i].kpr, yearly[i].kos); }
+        var top = niceCeil(maxY * 1.05), bot = minY < 0 ? -niceCeil(-minY * 1.05) : 0;
+        var maxX = yearly[yearly.length - 1].year;
+        function X(yr){ return L + (yr / maxX) * iw; }
+        function Y(v){ return T + ih - ((v - bot) / (top - bot)) * ih; }
+        var s = "";
+        // gridlines + y labels (5 steps)
+        for (i = 0; i <= 4; i++){
+          var v = bot + (top - bot) * i / 4, y = Y(v);
+          s += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="#c9c2b2" stroke-width="1"/>';
+          s += '<text class="axis-label" x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + fmtShort(v) + '</text>';
+        }
+        // zero line emphasis
+        if (bot < 0) s += '<line x1="' + L + '" y1="' + Y(0) + '" x2="' + (W - R) + '" y2="' + Y(0) + '" stroke="#161513" stroke-width="1"/>';
+        // x labels
+        var step = maxX <= 10 ? 1 : maxX <= 20 ? 2 : 5;
+        for (i = 0; i <= maxX; i += step){
+          s += '<text class="axis-label" x="' + X(i) + '" y="' + (H - 12) + '" text-anchor="middle">' + i + '</text>';
+        }
+        s += '<text class="axis-label" x="' + (W - R) + '" y="' + (H - 12) + '" text-anchor="end" font-style="italic"></text>';
+        function path(key){
+          var d = "";
+          for (var j = 0; j < yearly.length; j++){ p = yearly[j]; d += (j === 0 ? "M" : "L") + X(p.year).toFixed(1) + "," + Y(p[key]).toFixed(1) + " "; }
+          return d;
+        }
+        s += '<path class="chart-line" id="lineKpr" d="' + path("kpr") + '" fill="none" stroke="#b91c1c" stroke-width="2.6"/>';
+        s += '<path class="chart-line" id="lineKos" d="' + path("kos") + '" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>';
+        for (i = 0; i < yearly.length; i++){
+          p = yearly[i];
+          s += '<circle cx="' + X(p.year) + '" cy="' + Y(p.kpr) + '" r="3.2" fill="#b91c1c"/>';
+          s += '<circle cx="' + X(p.year) + '" cy="' + Y(p.kos) + '" r="3.2" fill="#1d4ed8"/>';
+        }
+        s += '<line id="guide" x1="0" y1="' + T + '" x2="0" y2="' + (T + ih) + '" stroke="#161513" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>';
+        s += '<rect id="hitArea" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
+        svg.innerHTML = s;
+        svg._geom = { L: L, iw: iw, maxX: maxX, X: X };
+        if (animate && !REDUCED){
+          ["lineKpr", "lineKos"].forEach(function(id){
+            var el = document.getElementById(id);
+            if (!el || !el.getTotalLength) return;
+            var len = el.getTotalLength();
+            el.style.strokeDasharray = len;
+            el.style.strokeDashoffset = len;
+            el.getBoundingClientRect();
+            el.style.transition = "stroke-dashoffset 1.1s ease-out";
+            el.style.strokeDashoffset = "0";
+            setTimeout(function(){ el.style.strokeDasharray = "none"; el.style.transition = "none"; }, 1250);
+          });
+        }
+        bindChartHover();
+      }
+      function bindChartHover(){
+        var svg = document.getElementById("chart");
+        var hit = document.getElementById("hitArea");
+        var guide = document.getElementById("guide");
+        var tip = document.getElementById("chartTip");
+        var box = document.getElementById("chartBox");
+        if (!hit) return;
+        function show(clientX){
+          var rect = svg.getBoundingClientRect();
+          var sx = (clientX - rect.left) / rect.width * 720;
+          var g = svg._geom;
+          var yr = Math.round((sx - g.L) / g.iw * g.maxX);
+          yr = Math.max(0, Math.min(g.maxX, yr));
+          var row = chartData[yr];
+          if (!row) return;
+          var gx = g.X(row.year);
+          guide.setAttribute("x1", gx); guide.setAttribute("x2", gx); guide.setAttribute("opacity", "1");
+          tip.innerHTML = "<b>Tahun " + row.year + "</b><br><span class='tk'>Tim KPR: " + fmtRp(row.kpr) + "</span><br><span class='tn'>Tim Ngekos: " + fmtRp(row.kos) + "</span>";
+          var boxRect = box.getBoundingClientRect();
+          var px = gx / 720 * rect.width + (rect.left - boxRect.left);
+          tip.style.left = Math.max(4, Math.min(boxRect.width - 165, px - 75)) + "px";
+          tip.style.top = "14px";
+          tip.classList.add("on");
+        }
+        function hide(){ tip.classList.remove("on"); guide.setAttribute("opacity", "0"); }
+        hit.addEventListener("pointermove", function(e){ show(e.clientX); });
+        hit.addEventListener("pointerdown", function(e){ show(e.clientX); });
+        hit.addEventListener("pointerleave", hide);
+      }
+
+      /* ---------- render ---------- */
+      var quoteIdx = 0;
+      var lastResult = null, lastInputs = null;
+      function render(inp, result, opts){
+        opts = opts || {};
+        lastResult = result; lastInputs = inp;
+        var fin = result.yearly[result.yearly.length - 1];
+        var diff = fin.kpr - fin.kos;
+        var title = document.getElementById("verdictTitle");
+        var winner;
+        if (Math.abs(diff) < 1000000){ title.textContent = "SERI"; title.className = ""; winner = "seri"; }
+        else if (diff > 0){ title.textContent = "TIM KPR MENANG"; title.className = "win-kpr"; winner = "kpr"; }
+        else { title.textContent = "TIM NGEKOS MENANG"; title.className = "win-kos"; winner = "kos"; }
+        document.getElementById("verdictDiff").innerHTML =
+          winner === "seri"
+            ? "Selisih akhir hanya <b>" + fmtRp(Math.abs(diff)) + "</b>, di bawah Rp 1.000.000, duel ini berakhir imbang setelah " + inp.horizon + " tahun."
+            : "Unggul <b>" + fmtRp(Math.abs(diff)) + "</b> di garis finis tahun ke-" + inp.horizon + ".";
+        // breakeven
+        var be = -1;
+        for (var i = 0; i < result.yearly.length; i++){ if (result.yearly[i].kpr > result.yearly[i].kos){ be = result.yearly[i].year; break; } }
+        document.getElementById("breakevenLine").textContent =
+          be > 0 ? "Tahun balik: Tim KPR pertama kali menyalip Tim Ngekos pada tahun ke-" + be + "."
+          : be === 0 ? "Tim KPR sudah unggul sejak tahun pertama."
+          : "Tim KPR tidak pernah menyalip dalam horizon ini.";
+        // scoreboard
+        document.getElementById("nwKpr2").textContent = fmtRp(fin.kpr);
+        document.getElementById("nwKos2").textContent = fmtRp(fin.kos);
+        document.getElementById("outKpr").textContent = fmtRp(result.totalOutKpr);
+        document.getElementById("outKprDetail").textContent =
+          "DP " + fmtShort(result.dpAmount) + " · angsuran " + fmtShort(result.totalAngsuran) + " · perawatan " + fmtShort(result.totalPerawatan) + " · PBB " + fmtShort(result.totalPbb);
+        document.getElementById("outKos").textContent = fmtRp(result.totalSewa);
+        countUp({ kpr: fin.kpr, kos: fin.kos, diff: diff });
+        // quotes rotate on explicit actions only
+        if (opts.rotateQuotes){
+          document.getElementById("quoteKpr").textContent = QUOTES_KPR[quoteIdx % QUOTES_KPR.length];
+          document.getElementById("quoteKos").textContent = QUOTES_KOS[quoteIdx % QUOTES_KOS.length];
+          quoteIdx++;
+        }
+        // warnings
+        var wDp = document.getElementById("warnDp");
+        if (result.dpShort){
+          wDp.hidden = false;
+          document.getElementById("warnDpText").textContent =
+            "Tabungan awal (" + fmtRp(inp.tabungan) + ") lebih kecil dari DP yang dibutuhkan (" + fmtRp(result.dpAmount) + "). Dalam simulasi ini Tim KPR tetap berangkat dengan portofolio investasi Rp 0. Di dunia nyata, DP harus ditambah dulu atau harga rumah diturunkan.";
+        } else wDp.hidden = true;
+        var wAff = document.getElementById("warnAff");
+        if (inp.gaji > 0 && result.firstPmt > 0.35 * inp.gaji){
+          wAff.hidden = false;
+          document.getElementById("warnAffText").textContent =
+            "Angsuran bulan pertama " + fmtRp(result.firstPmt) + " setara " + (result.firstPmt / inp.gaji * 100).toFixed(1).replace(".", ",") + "% dari gaji, melewati batas aman 35% yang lazim dipakai bank. Risiko arus kas sesak itu nyata.";
+        } else wAff.hidden = true;
+        // chart + table
+        drawChart(result.yearly, !!opts.animateChart);
+        var tb = document.getElementById("tableBody"), rows = "";
+        result.yearly.forEach(function(r){
+          var d = r.kpr - r.kos;
+          var lead = Math.abs(d) < 1000000 ? "—" : d > 0 ? "KPR" : "Ngekos";
+          var cls = lead === "KPR" ? "lead-kpr" : lead === "Ngekos" ? "lead-kos" : "";
+          rows += "<tr><td>" + r.year + "</td><td>" + fmtShortRp(r.kpr) + "</td><td>" + fmtShortRp(r.kos) + "</td><td>" + fmtShortRp(d) + "</td><td class='" + cls + "'>" + lead + "</td></tr>";
+        });
+        tb.innerHTML = rows;
+        if (opts.celebrate) confetti();
+      }
+
+      function recalc(opts){
+        var inp = readInputs();
+        render(inp, simulate(inp), opts);
+        saveAutosave(inp);
+        return inp;
+      }
+
+      /* ---------- persistence: autosave + scenarios ----------
+         Catatan: sesuai brief, skenario & autosave disimpan di localStorage perangkat ini. */
+      var LS_SCEN = "kosvskpr.skenario.v1", LS_AUTO = "kosvskpr.terakhir.v1";
+      function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+      function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+      function saveAutosave(inp){ lsSet(LS_AUTO, inp); }
+      function getScenarios(){ var a = lsGet(LS_SCEN); return Array.isArray(a) ? a : []; }
+      function renderScenarios(){
+        var list = document.getElementById("scenList");
+        var scen = getScenarios();
+        document.getElementById("scenEmpty").style.display = scen.length ? "none" : "block";
+        list.innerHTML = "";
+        scen.forEach(function(s, idx){
+          var li = document.createElement("li");
+          var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = s.nama;
+          var meta = document.createElement("span"); meta.className = "meta";
+          meta.textContent = "Rumah " + fmtRp(s.input.harga) + " · gaji " + fmtRp(s.input.gaji) + "/bln · sewa " + fmtRp(s.input.sewa) + "/bln · horizon " + s.input.horizon + " thn";
+          var bLoad = document.createElement("button"); bLoad.type = "button"; bLoad.className = "btn small"; bLoad.textContent = "Muat";
+          bLoad.addEventListener("click", function(){
+            writeInputs(clampInputs(s.input));
+            clearChips();
+            recalc({ rotateQuotes: true, animateChart: true });
+          });
+          var bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "btn small"; bDel.textContent = "Hapus";
+          bDel.addEventListener("click", function(){
+            var arr = getScenarios(); arr.splice(idx, 1); lsSet(LS_SCEN, arr); renderScenarios();
+          });
+          li.appendChild(nm); li.appendChild(bLoad); li.appendChild(bDel); li.appendChild(meta);
+          list.appendChild(li);
+        });
+      }
+
+      /* ---------- share link (hash) ---------- */
+      function encodeState(inp){
+        var json = JSON.stringify(inp);
+        var b64 = btoa(unescape(encodeURIComponent(json)));
+        return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function decodeState(str){
+        try {
+          var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          return JSON.parse(decodeURIComponent(escape(atob(b64))));
+        } catch(e){ return null; }
+      }
+
+      /* ---------- presets ---------- */
+      var strip = document.getElementById("presetStrip");
+      CITIES.forEach(function(c){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "preset";
+        b.innerHTML = "<b>" + c.nama + "</b><span>Rumah " + fmtShort(c.harga) + " · sewa " + fmtShort(c.sewa) + "/bln</span>";
+        b.setAttribute("aria-label", "Pakai patokan " + c.nama + ": harga rumah " + fmtRp(c.harga) + ", sewa " + fmtRp(c.sewa) + " per bulan");
+        b.addEventListener("click", function(){
+          inputs.harga.value = String(c.harga).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+          inputs.sewa.value = String(c.sewa).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+          clearChips();
+          recalc({ rotateQuotes: true, animateChart: true });
+        });
+        strip.appendChild(b);
+      });
+
+      /* ---------- what-if chips ---------- */
+      var chipIds = ["chipBunga", "chipRumah", "chipSewa", "chipInv"];
+      function clearChips(){ chipIds.forEach(function(id){ document.getElementById(id).classList.remove("applied"); }); }
+      function markChip(id){ document.getElementById(id).classList.add("applied"); }
+      document.getElementById("chipBunga").addEventListener("click", function(){
+        var cur = parseFloat(String(inputs.bungaFloat.value).replace(",", ".")) || 0;
+        inputs.bungaFloat.value = Math.round((cur + 2) * 10) / 10;
+        markChip("chipBunga"); recalc({ rotateQuotes: true, animateChart: true });
+      });
+      document.getElementById("chipRumah").addEventListener("click", function(){
+        inputs.naikRumah.value = 6; markChip("chipRumah"); recalc({ rotateQuotes: true, animateChart: true });
+      });
+      document.getElementById("chipSewa").addEventListener("click", function(){
+        inputs.naikSewa.value = 8; markChip("chipSewa"); recalc({ rotateQuotes: true, animateChart: true });
+      });
+      document.getElementById("chipInv").addEventListener("click", function(){
+        inputs.returnInv.value = 12; markChip("chipInv"); recalc({ rotateQuotes: true, animateChart: true });
+      });
+      document.getElementById("btnReset").addEventListener("click", function(){
+        writeInputs(DEFAULTS); clearChips(); recalc({ rotateQuotes: true, animateChart: true, celebrate: true });
+      });
+
+      /* ---------- events ---------- */
+      Object.keys(inputs).forEach(function(k){
+        var el = inputs[k];
+        el.addEventListener("input", function(){
+          if (el.dataset.type === "money") formatMoneyInput(el);
+          recalc({});
+        });
+        el.addEventListener("change", function(){
+          // clamp & rewrite normalized values on blur/commit
+          var inp = readInputs(); writeInputs(inp); recalc({});
+        });
+      });
+      document.getElementById("deskForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var inp = readInputs(); writeInputs(inp);
+        recalc({ rotateQuotes: true, animateChart: true, celebrate: true });
+      });
+      document.getElementById("btnCopy").addEventListener("click", function(){
+        var inp = readInputs();
+        var code = "#s=" + encodeState(inp);
+        var msg = document.getElementById("copyMsg");
+        function done(){ msg.textContent = "Kode tersalin. Tempel kode ini di akhir alamat halaman ini, dan angka yang sama persis akan muncul saat alamat itu dibuka."; setTimeout(function(){ msg.textContent = ""; }, 5000); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
+        } else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch(e){ msg.textContent = "Gagal menyalin otomatis."; }
+          document.body.removeChild(ta);
+        }
+      });
+      document.getElementById("btnTable").addEventListener("click", function(){
+        var wrap = document.getElementById("tableWrap");
+        var open = wrap.hidden;
+        wrap.hidden = !open;
+        this.setAttribute("aria-expanded", String(open));
+        document.getElementById("tableArr").textContent = open ? "−" : "+";
+      });
+      document.getElementById("btnSave").addEventListener("click", function(){
+        var nameEl = document.getElementById("scenName");
+        var msg = document.getElementById("saveMsg");
+        var arr = getScenarios();
+        if (arr.length >= 10){ msg.textContent = "Sudah 10 skenario. Hapus dulu yang lama sebelum menyimpan yang baru."; return; }
+        var nama = nameEl.value.trim() || ("Skenario " + (arr.length + 1));
+        arr.push({ nama: nama, input: readInputs() });
+        lsSet(LS_SCEN, arr);
+        nameEl.value = ""; msg.textContent = "";
+        renderScenarios();
+      });
+
+      /* ---------- init: hash menang atas autosave ---------- */
+      document.getElementById("editionDate").textContent =
+        new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      var initial = null;
+      if (location.hash.indexOf("#s=") === 0){
+        var fromHash = decodeState(location.hash.slice(3));
+        if (fromHash) initial = clampInputs(Object.assign({}, DEFAULTS, fromHash));
+      }
+      if (!initial){
+        var auto = lsGet(LS_AUTO);
+        if (auto) initial = clampInputs(Object.assign({}, DEFAULTS, auto));
+      }
+      writeInputs(initial || DEFAULTS);
+      document.getElementById("quoteKpr").textContent = QUOTES_KPR[0];
+      document.getElementById("quoteKos").textContent = QUOTES_KOS[0];
+      quoteIdx = 1;
+      renderScenarios();
+      recalc({ animateChart: true, celebrate: true });
+    })();
+    </script>
+  </body>
+</html>
